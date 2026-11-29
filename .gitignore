@@ -1,0 +1,27 @@
+# Local conversations, facts, preferences, and SQLite sidecars
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
+/data/conversation_history.json
+/data/user_feedback.json
+/data/learning_statistics.json
+
+# Learned artifacts and generated run outputs
+/data/models/
+/data/test_results_*.json
+/training_history_*.json
+*.log
+*.log.*
+
+# Compiled Python files can retain local paths and old literals
+__pycache__/
+*.py[cod]
