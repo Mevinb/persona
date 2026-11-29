@@ -83,6 +83,18 @@ class SelfLearningEngine:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
         
+        # Create local training storage when starting without a database file.
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS training_data (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                category TEXT NOT NULL,
+                input_text TEXT NOT NULL,
+                output_text TEXT NOT NULL,
+                quality_score REAL DEFAULT 0.8,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+        
         # Conversation patterns table
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS conversation_patterns (
